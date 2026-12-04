@@ -3,142 +3,230 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Every AiiMS skill: what it does, when to use it, how to start it, and a sample prompt.">
+<meta name="description" content="Pick what you want done and follow plain steps: the AiiMS skills guide for everyone, with every skill for developers at the bottom.">
 <title>AiiMS Skills Field Guide</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap">
 <style>
-/* Layout: a workshop reference card rack: a sticky search bar, then one band per job, cards in an auto-fit grid. */
-:root {
-  --bg: #f5f6f8;
-  --surface: #ffffff;
-  --ink: #161a22;
-  --muted: #5a6273;
-  --line: #dde1e8;
-  --accent: #1f5fbf;
-  --accent-soft: #e6eefb;
-  --guard: #a13a1c;
-  --guard-soft: #fbece6;
-  --new: #1d7a4f;
-  --new-soft: #e4f4ec;
-  --code-bg: #eef1f5;
-  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
-  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
-}
-@media (prefers-color-scheme: dark) {
-  :root:not([data-theme="light"]) {
-    --bg: #11141a; --surface: #191d25; --ink: #e8ebf1; --muted: #9aa3b5; --line: #2b313d;
-    --accent: #7aa7f0; --accent-soft: #1d2a42; --guard: #f0a184; --guard-soft: #3a2119;
-    --new: #74d0a2; --new-soft: #17322a; --code-bg: #222835; color-scheme: dark;
-  }
-}
-:root[data-theme="dark"] {
-  --bg: #11141a; --surface: #191d25; --ink: #e8ebf1; --muted: #9aa3b5; --line: #2b313d;
-  --accent: #7aa7f0; --accent-soft: #1d2a42; --guard: #f0a184; --guard-soft: #3a2119;
-  --new: #74d0a2; --new-soft: #17322a; --code-bg: #222835; color-scheme: dark;
-}
-* { box-sizing: border-box; }
-body {
-  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
-  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
-}
-.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px; }
-header.intro { display: grid; gap: 10px; }
-h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; margin: 0; text-wrap: balance; }
-.lede { color: var(--muted); max-width: 68ch; margin: 0; }
-.meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
-.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
-.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
-.rule b { font-family: var(--font-display); font-size: 14.5px; }
-.rule p { margin: 0; color: var(--muted); font-size: 14px; }
-.rule.guard { border-color: var(--guard); background: var(--guard-soft); }
-.rule.guard b { color: var(--guard); }
-.bar {
-  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
-  padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line);
-}
-body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
-#q {
-  flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
-}
-#q:focus-visible, .chip:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.chips { display: flex; flex-wrap: wrap; gap: 6px; }
-.chip {
-  font: 500 13px var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line);
-  border-radius: 999px; padding: 6px 12px; cursor: pointer;
-}
-.chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
-.count { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
-section.group { display: grid; gap: 12px; }
-section.group > h2 { font-family: var(--font-display); font-size: 1.25rem; margin: 0; }
-section.group > p.where { margin: -6px 0 0; color: var(--muted); font-size: 14px; max-width: 80ch; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
-@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
-article.card {
-  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
-  display: grid; gap: 10px; align-content: start;
-}
-.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
-.top h3 { font-family: var(--font-mono); font-weight: 500; font-size: 15.5px; margin: 0; }
-.tag { font: 500 11.5px var(--font-body); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--code-bg); color: var(--muted); }
-.tag.ver { text-transform: none; letter-spacing: 0; font-family: var(--font-mono); }
-.tag.guard { background: var(--guard-soft); color: var(--guard); }
-.tag.new { background: var(--new-soft); color: var(--new); }
-.what { margin: 0; }
-dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; font-size: 14px; }
-dt { color: var(--muted); font-weight: 500; }
-dd { margin: 0; }
-code, .run { font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
-.sample { display: grid; gap: 6px; }
-.sample-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
-.sample-head span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
-.copy { font: 500 12.5px var(--font-body); color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
-.sample pre {
-  margin: 0; font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 8px;
-  padding: 10px 12px; white-space: pre-wrap; word-break: break-word;
-}
-.empty { color: var(--muted); padding: 24px 0; }
-footer { color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
-footer pre { margin: 0; font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
-@media (prefers-reduced-motion: no-preference) { .copy { transition: background .15s; } }
+/* VOICE everyday and calm: a beginner follows it with one hand on the mouse
+   IDEA an appliance quick-start card: pick your job, then numbered steps you tick off
+   PICTURE the job chooser itself, then a drawn Claude chat beside each step showing what to type and what comes back
+   COLOUR white paper and black ink, one grey, signal red only for "never" and the safety box; night #0e0e0e
+   TYPE Archivo wide 800 for titles and step numbers, Archivo 400 for text
+   LAYOUT title and search across the top, 3 x 3 job tiles beneath; a recipe opens as step rail + big step; phone stacks */
+:root{color-scheme:light dark;
+  --bg:light-dark(#ffffff,#0e0e0e);--ink:light-dark(#111111,#f1f1f1);--muted:light-dark(#585858,#a9a9a9);
+  --line:light-dark(#d9d9d9,#2e2e2e);--soft:light-dark(#f4f4f2,#181818);--card:light-dark(#ffffff,#141414);
+  --red:light-dark(#e4002b,#ff5a73);--red-soft:light-dark(#fdecef,#2a1217);
+  --me:light-dark(#111111,#f1f1f1);--me-ink:light-dark(#ffffff,#111111);
+  --display:"Archivo","Segoe UI",system-ui,sans-serif;--mono:ui-monospace,"Cascadia Mono",Consolas,monospace}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-padding-top:16px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 var(--display);overflow-x:clip}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:6px}
+.wrap{display:grid}
+.band{padding-block:clamp(28px,4vw,56px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.in{max-width:1180px;margin:0 auto;display:grid;gap:22px}
+h1,h2,h3{font-family:var(--display);font-variation-settings:"wdth" 112;font-weight:800;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,5vw,3.25rem)}
+h2{font-size:clamp(1.6rem,3.2vw,2.2rem)}
+h3{font-size:1.35rem}
+p{margin:0}
+.top{border-top:10px solid var(--ink);display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px 16px;padding-top:14px;font-weight:700}
+.top span{font-weight:400;color:var(--muted)}
+.lede{font-size:1.15rem;max-width:60ch;color:var(--muted)}
+.find{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+#q{flex:1 1 320px;max-width:560px;min-height:52px;font-size:17px;background:var(--card);border:2px solid var(--ink);border-radius:12px;padding:10px 16px}
+#hits{color:var(--muted);font-size:15px}
+.jobs{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:14px}
+.job{display:grid;grid-template-columns:52px 1fr;gap:4px 16px;align-items:start;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:18px;cursor:pointer;min-height:118px}
+.job:hover{border-color:var(--ink)}
+.job[aria-current=true]{border-color:var(--ink);background:var(--soft)}
+.job svg{grid-row:span 2;width:52px;height:52px;padding:10px;border-radius:14px;background:var(--soft);stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.job b{font-size:1.12rem;line-height:1.25}
+.job small{font-size:15px;color:var(--muted);line-height:1.45}
+.job.help{border-style:dashed}
+.none{color:var(--muted)}
+.recipe{background:var(--soft);border-block:1px solid var(--line)}
+.rhead{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 24px;align-items:end}
+.rtitle{display:grid;gap:10px;max-width:70ch}
+.racts{display:flex;gap:10px;flex-wrap:wrap}
+.btn{min-height:44px;border:2px solid var(--ink);background:var(--card);border-radius:999px;padding:8px 20px;font-weight:700;cursor:pointer}
+.btn.dark{background:var(--ink);color:var(--bg)}
+.btn:disabled{opacity:.35;cursor:default}
+.need{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:15px}
+.need b{margin-right:4px}
+.need span{background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px 12px}
+.rgrid{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:28px;align-items:start}
+.rail{list-style:none;margin:0;padding:0;display:grid;gap:4px;position:sticky;top:16px}
+.rail li{display:grid;grid-template-columns:44px 1fr;align-items:center;border-radius:12px}
+.rail li.on{background:var(--card);box-shadow:inset 0 0 0 2px var(--ink)}
+.rail input{width:22px;height:22px;margin:0 auto;accent-color:var(--ink);cursor:pointer}
+.rail button{border:0;background:none;text-align:left;padding:10px 10px 10px 0;cursor:pointer;line-height:1.3;font-size:16px;min-height:44px}
+.rail button i{font-style:normal;font-weight:800;margin-right:6px}
+.rail li.ticked button{color:var(--muted);text-decoration:line-through}
+.stage{background:var(--card);border:2px solid var(--ink);border-radius:20px;padding:clamp(18px,3vw,32px);display:grid;gap:18px}
+.bar{height:8px;border-radius:99px;background:var(--soft);overflow:hidden}
+.bar span{display:block;height:100%;background:var(--ink);border-radius:99px}
+.count{font-size:15px;color:var(--muted)}
+.sgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:24px;align-items:start}
+.shead{display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start}
+.num{font-family:var(--display);font-variation-settings:"wdth" 120;font-weight:800;font-size:clamp(3.4rem,7vw,5rem);line-height:.82;letter-spacing:-.04em}
+.say{display:grid;gap:12px;font-size:1.08rem}
+.tick{display:flex;gap:12px;align-items:center;min-height:44px;font-weight:700;cursor:pointer}
+.tick input{width:24px;height:24px;accent-color:var(--ink)}
+.nav{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;border-top:1px solid var(--line);padding-top:16px}
+.keys{font-size:14px;color:var(--muted);align-self:center}
+.term{border:0;background:none;padding:0;font-weight:700;text-decoration:underline dotted 2px;text-underline-offset:4px;cursor:help}
+.app{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--bg);font-size:15px;box-shadow:0 14px 30px -22px rgb(0 0 0/.5)}
+.app header{display:flex;gap:8px;align-items:center;padding:9px 14px;border-bottom:1px solid var(--line);background:var(--soft);font-size:13.5px;color:var(--muted)}
+.app header i{width:10px;height:10px;border-radius:50%;background:var(--line);flex:none}
+.app header b{color:var(--ink);margin-left:6px}
+.msgs{display:grid;gap:12px;padding:16px;min-height:150px;align-content:start}
+.me{justify-self:end;max-width:92%;background:var(--me);color:var(--me-ink);border-radius:16px 16px 4px 16px;padding:10px 14px;display:grid;gap:8px}
+.me pre{margin:0;font:15px/1.5 var(--display);white-space:pre-wrap;overflow-wrap:anywhere}
+.me em{font-style:normal;opacity:.75;font-size:13.5px}
+.copy{justify-self:start;min-height:36px;border:1px solid currentColor;background:none;color:inherit;border-radius:999px;padding:4px 14px;font-weight:700;font-size:14px;cursor:pointer}
+.ai{max-width:92%;display:grid;grid-template-columns:28px 1fr;gap:10px}
+.ai::before{content:"";width:28px;height:28px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f1a66f,#c96442)}
+.ai p{white-space:pre-line;background:var(--soft);border-radius:4px 16px 16px 16px;padding:10px 14px}
+.ai u{display:inline-block;text-decoration:none;margin-top:8px;border:1.5px solid var(--ink);border-radius:999px;padding:2px 12px;font-weight:700;font-size:14px}
+.nothing{color:var(--muted);font-size:14px;padding:4px 0}
+.ends{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.ends div{border-radius:16px;padding:18px 20px;display:grid;gap:6px;background:var(--card);border:2px solid var(--line)}
+.ends .never{border-color:var(--red);background:var(--red-soft)}
+.ends .never b{color:var(--red)}
+.ask{display:grid;gap:16px;max-width:760px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.safe{border:3px solid var(--red);border-radius:20px;padding:clamp(18px,3vw,30px);display:grid;gap:14px;background:var(--red-soft)}
+.safe h2{color:var(--red)}
+.safe ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:10px 28px}
+.safe li{padding-left:28px;position:relative}
+.safe li::before{content:"";position:absolute;left:0;top:.55em;width:14px;height:14px;border-radius:3px;background:var(--red)}
+.gloss{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:0 32px;margin:0}
+.gloss div{border-top:1px solid var(--line);padding:12px 0;display:grid;gap:2px}
+.gloss dt{font-weight:800}
+.gloss dd{margin:0;color:var(--muted)}
+#tip{position:absolute;z-index:20;max-width:min(320px,calc(100vw - 32px));background:var(--ink);color:var(--bg);border-radius:12px;padding:12px 14px;font-size:15px;line-height:1.45;box-shadow:0 12px 28px -12px rgb(0 0 0/.6)}
+#tip b{display:block}
+details.dev{border:2px solid var(--line);border-radius:20px;background:var(--card)}
+details.dev>summary{cursor:pointer;padding:20px 24px;font-weight:800;font-size:1.25rem;list-style-position:inside}
+details.dev[open]>summary{border-bottom:1px solid var(--line)}
+.devin{padding:20px 24px;display:grid;gap:22px;font-size:15px;line-height:1.55}
+.meta{font-family:var(--mono);font-size:13px;color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px}
+.rule{border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:grid;gap:4px}
+.rule p{color:var(--muted);font-size:14px}
+.rule.guard{border-color:var(--red);background:var(--red-soft)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{min-height:40px;font-size:14px;font-weight:600;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 14px;cursor:pointer;color:var(--muted)}
+.chip[aria-pressed=true]{border-color:var(--ink);color:var(--ink);background:var(--soft)}
+.group{display:grid;gap:12px}
+.group h3{font-size:1.15rem}
+.where{color:var(--muted);font-size:14px;max-width:80ch}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.card{border:1px solid var(--line);border-radius:12px;padding:16px;display:grid;gap:10px;align-content:start}
+.ctop{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+.ctop h4{font-family:var(--mono);font-weight:500;font-size:15px;margin:0}
+.tag{font-size:12px;padding:2px 8px;border-radius:999px;background:var(--soft);color:var(--muted)}
+.tag.guard{background:var(--red-soft);color:var(--red)}
+.card dl{margin:0;display:grid;grid-template-columns:72px 1fr;gap:6px 10px;font-size:14px}
+.card dt{color:var(--muted)}
+.card dd{margin:0}
+code{font-family:var(--mono);font-size:13px;background:var(--soft);border-radius:4px;padding:1px 5px;overflow-wrap:anywhere}
+.sample{display:grid;gap:6px}
+.shd{display:flex;justify-content:space-between;align-items:center;font-size:13px;color:var(--muted)}
+.sample .copy{color:var(--ink)}
+.sample pre,.devin pre{margin:0;font-family:var(--mono);font-size:13px;background:var(--soft);border-radius:8px;padding:10px 12px;white-space:pre-wrap;overflow-wrap:anywhere}
+footer{color:var(--muted);font-size:15px}
+.fade{animation:fade .22s ease-out}
+@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.fade{animation:none}}
+@media (max-width:900px){.sgrid{grid-template-columns:1fr}}
+@media (max-width:760px){.rgrid{grid-template-columns:1fr}.rail{position:static;display:flex;flex-wrap:wrap;gap:8px}.rail li{display:flex;border:1px solid var(--line);background:var(--card);padding-right:4px}.rail li span{display:none}.rail button{padding:8px 6px}.rail input{margin:0 0 0 10px}.keys{display:none}}
+@media (max-width:480px){.job{grid-template-columns:44px 1fr;padding:16px}.job svg{width:44px;height:44px;padding:8px}.shead{grid-template-columns:1fr}.num{font-size:3rem}}
 </style>
 <style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
 </head>
 <body>
 <div class="wrap">
-  <header class="intro">
-    <h1>AiiMS Skills Field Guide</h1>
-    <p class="lede">Every skill we run, what it is for, when to reach for it, how to start it in Claude, Codex and Antigravity, and a prompt you can copy. Search a job ("form", "Figma", "video") or filter by group.</p>
-    <div class="meta">Updated 3 Dec 2026, 17:56 · zoho 3.0.7 · convert-to-wordpress 0.14.2 · figma-to-wordpress 0.6.2 · landing-page 0.2.2 · handoff 1.3.3</div>
+  <main>
+  <header class="band">
+    <div class="in">
+      <div class="top">AiiMS Skills Field Guide <span>Updated 4 Dec 2026</span></div>
+      <h1>What do you want to do?</h1>
+      <p class="lede">Pick the job below. You get numbered steps: where to click, the exact words to type, and what Claude will answer. No coding needed. Nothing changes until you type <b>go</b>.</p>
+      <div class="find" role="search">
+        <input id="q" type="search" placeholder="Search a job or a word: Figma, form, slow, video, go…" aria-label="Search jobs, words and skills" autocomplete="off">
+        <span id="hits" aria-live="polite"></span>
+      </div>
+      <div class="jobs" id="jobs"></div>
+      <p class="none" id="nojob" hidden>No job matches. Try a simpler word, or pick <b>Not sure which one?</b></p>
+    </div>
   </header>
 
-  <div class="rules" aria-label="Ground rules">
-    <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
-    <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
-    <div class="rule"><b>Plan, go, build</b><p>No change before you type <code>go</code> on the plan in the task tab. A Zoho comment is always shown to you as a draft first.</p></div>
-    <div class="rule"><b>How each tool calls a skill</b><p>Claude: describe the job or type <code>/name</code>. Codex: <code>$name</code>. Antigravity: <code>/name</code>.</p></div>
-  </div>
+  <section class="band recipe" id="recipe" hidden>
+    <div class="in" id="recipe-in"></div>
+  </section>
 
-  <div class="bar" role="search">
-    <input id="q" type="search" placeholder="Search a job or skill: form, Figma, slow page, captions…" aria-label="Search skills">
-    <div class="chips" id="chips"></div>
-    <span class="count" id="count" aria-live="polite"></span>
-  </div>
+  <section class="band" id="safety" aria-labelledby="safety-h">
+    <div class="in">
+      <div class="safe">
+        <h2 id="safety-h">Five safety rules</h2>
+        <ul>
+          <li><b>Never paste passwords, logins or secret codes into a chat.</b> If Claude needs a sign-in, it asks you to sign in yourself in the browser.</li>
+          <li><b>Read the whole plan before you type go.</b> Ask about anything unclear, in your own words.</li>
+          <li><b>Live sites change only after your go</b>, and Claude saves a backup first.</li>
+          <li><b>Read every Zoho draft</b> before you type OK post. Nothing goes to Zoho or a client without it.</li>
+          <li><b>Not sure? Stop and ask Robin.</b> Waiting is always safe; Claude does nothing until you answer.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
-  <main id="groups"></main>
+  <section class="band" id="glossary" aria-labelledby="gloss-h">
+    <div class="in">
+      <h2 id="gloss-h">Words you will see</h2>
+      <dl class="gloss" id="gloss"></dl>
+    </div>
+  </section>
 
-  <footer>
-    <div>Keep every tool in sync after a release: this one command pulls the third-party clones and copies all skills to Antigravity (restart Antigravity after it).</div>
-    <pre>powershell -ExecutionPolicy Bypass -File "D:\laragon\www\skills-update\tools\update-skills.ps1"</pre>
-    <div>Codex and Antigravity get the full update prompt in <code>tools\update-prompt.md</code>. Source of this page: <code>tasks\skills-check-1203\skills-guide.html</code> in the skills-update project.</div>
-  </footer>
+  <section class="band" id="developers-band">
+    <div class="in">
+      <details class="dev" id="developers">
+        <summary>All skills (for developers)</summary>
+        <div class="devin">
+          <div class="meta">Updated 3 Dec 2026, 17:56 · zoho 3.0.7 · convert-to-wordpress 0.14.2 · figma-to-wordpress 0.6.2 · landing-page 0.2.2 · handoff 1.3.3</div>
+          <div class="rules" aria-label="Ground rules">
+            <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
+            <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
+            <div class="rule"><b>Plan, go, build</b><p>No change before you type <code>go</code> on the plan in the task tab. A Zoho comment is always shown to you as a draft first.</p></div>
+            <div class="rule"><b>How each tool calls a skill</b><p>Claude: describe the job or type <code>/name</code>. Codex: <code>$name</code>. Antigravity: <code>/name</code>.</p></div>
+          </div>
+          <div class="chips" id="chips"></div>
+          <div id="groups" style="display:grid;gap:28px"></div>
+          <div>Keep every tool in sync after a release: this one command pulls the third-party clones and copies all skills to Antigravity (restart Antigravity after it).</div>
+          <pre>powershell -ExecutionPolicy Bypass -File "D:\laragon\www\skills-update\tools\update-skills.ps1"</pre>
+          <div>Codex and Antigravity get the full update prompt in <code>tools\update-prompt.md</code>. Source of this page: <code>tasks\skills-check-1203\skills-guide.html</code> in the skills-update project.</div>
+        </div>
+      </details>
+    </div>
+  </section>
+
+  </main>
+
+  <footer class="band"><div class="in"><p>Stuck at any step? Copy what Claude last said and send it to Robin. Claude's replies on this page are examples: the real words differ a little, the steps stay the same.</p></div></footer>
+  <div id="tip" role="status" aria-live="polite" hidden></div>
 </div>
 
 <script>
+{
 const GROUPS = [
   { id: "ours", name: "Our build skills", where: "Written by us (KuyaLoy on GitHub). Installed in Claude, Codex and Antigravity." },
   { id: "helpers", name: "Helpers for apps and code", where: "Added 3 Dec 2026. Our build skills call these for the task only." },
@@ -287,69 +375,344 @@ const SKILLS = [
     sample: "New episode in projects\\aiims-ep6: plan the script, then build the first cut." }
 ];
 
-const state = { q: "", g: "all" };
-const chips = document.getElementById("chips");
-const groupsEl = document.getElementById("groups");
-const countEl = document.getElementById("count");
+const TERMS = {
+  app: ["Claude app", "The program on your computer where you talk to Claude. Its Code part can work on the files in a folder."],
+  chat: ["Chat", "One conversation with Claude. Each task gets its own chat, so nothing gets mixed up."],
+  folder: ["Folder", "The place on your computer that holds one project's files. Claude only works inside the folder you pick."],
+  skill: ["Skill", "A saved set of instructions that teaches Claude one kind of job, such as moving a site to WordPress."],
+  cc: ["Command Center", "The main chat of a project. It takes new tasks, asks its questions once, and opens a separate chat for each task."],
+  task: ["Task chat", "The chat that does one task from start to end: the plan, the work, the checks and the Zoho comment."],
+  brief: ["Brief", "A short note Command Center writes so the task chat knows exactly what to do."],
+  plan: ["Plan", "Claude's list of what it will change, how it will check it and how to undo it, written before anything changes."],
+  go: ["go", "The word you type when the plan is right. Nothing changes before it."],
+  qa: ["QA (checks)", "Checking the finished work. A second Claude that has not seen the work looks at it fresh and lists anything wrong."],
+  backup: ["Backup", "A saved copy from before a change, so the old version can be put back."],
+  live: ["Live", "The real website that customers visit."],
+  local: ["Local copy", "A private copy of a website on your computer, for safe testing. Customers never see it."],
+  zoho: ["Zoho", "Where our tasks live. Each task has a link, a description and comments."],
+  draft: ["Draft", "Text Claude shows you before it posts anything. It is only sent after you type OK post."],
+  figma: ["Figma", "A design app where designers draw how each page should look."],
+  wordpress: ["WordPress", "A website system that lets people change page text and pictures without coding."],
+  exact: ["1:1 build", "Building pages to match the design exactly, without changing the look."],
+  hosting: ["Hosting", "The paid service that keeps a website online."],
+  domain: ["Domain", "The website's address, like example.com."],
+  lead: ["Lead", "A person who filled in a form and wants to hear from the client."],
+  tracking: ["Tracking", "Small add-ons from Google or Meta that count visits and form sends, so ads can be measured."],
+  landing: ["Landing page", "A single web page made for an ad campaign, with a form people fill in."],
+  seo: ["SEO", "How easily people find the website on Google."],
+  push: ["Push", "Sending saved work up to the online copy, where others can see it."]
+};
 
-function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])); }
+const OPEN = { t: "Open the Claude app", d: "On your computer, open the {{app|Claude app}} and click Code at the top. Code is the part that can work on the files in a {{folder}}." };
+const SITE_FOLDER = { t: "Pick the project's folder", d: "In Code, start a new {{chat}}, click the folder button under the message box and choose the {{folder}} for this client's website. Not sure which folder it is? Ask Robin. Never pick another client's folder." };
+const TAKEOVER = { t: "Type take over", d: "This starts {{cc}} for the project. It reads the project's notes first and changes nothing. If it first asks you to change its effort setting, do what it says, or ask Robin.",
+  you: "take over", ai: "Command Center ready for this project. 2 tasks are still open. Send me the next task." };
+const task = (you, ai) => ({ t: "Give it the task", d: "Click Copy, paste into the message box, add the {{zoho}} task link at the end and press Enter. No Zoho task? Then write the job in your own words instead of the link.", you, after: "then add the link", ai });
+const answer = (you) => ({ t: "Answer its questions", d: "Command Center asks everything it needs in one numbered list. Answer each number in plain words. It then writes a {{brief}} and shows an Open it button. Click it: a new {{task}} opens for this one task.", you, ai: "Brief written. One chat will do this task.", btn: "Open it" });
+const plan = (ai) => ({ t: "Read the plan", d: "In the new chat Claude studies the task and answers PLAN READY with a short {{plan}}. Read every line and ask about anything unclear. Nothing has changed yet. If the new chat first asks you to change its effort setting, do what it says, or ask Robin.", ai });
+const go = (ai) => ({ t: "Type go", d: "Only when the plan looks right. Now Claude works: it saves a {{backup}} first, does the work, then has it checked ({{qa}}) until nothing is wrong.", you: "go", ai });
+const POST = { t: "Read the Zoho comment, then type OK post", d: "When the checks pass, Claude shows a {{draft}} of the Zoho comment. Read it. If it is right, type OK post. Claude posts it and moves the task to Review. No Zoho task? Claude gives you a reply to send to the person who asked, and posts nothing.",
+  you: "OK post", ai: "Posted on Zoho and moved to Review. The chat title now starts with ✓ DONE." };
+const CC_DONE = "The task chat's title starts with ✓ DONE, and the Zoho task (if there is one) has Claude's comment and is in Review.";
 
-[{ id: "all", name: "All" }, ...GROUPS].forEach(g => {
-  const b = document.createElement("button");
-  b.className = "chip"; b.type = "button"; b.id = "chip-" + g.id; b.textContent = g.name;
-  b.setAttribute("aria-pressed", g.id === state.g ? "true" : "false");
-  b.addEventListener("click", () => { state.g = g.id; render(); });
-  chips.appendChild(b);
-});
+const JOBS = [
+  { id: "fix-website", title: "Fix or change something on a website", short: "A text, a picture, a broken button, a new section.",
+    icon: '<rect x="3" y="4" width="18" height="15" rx="2"/><path d="M3 8.5h18"/><path d="M9 16.5l5.5-5.5 2 2-5.5 5.5H9z"/>',
+    need: ["The Zoho task link, or the change in your own words", "Which client's website it is"],
+    steps: [OPEN, SITE_FOLDER, TAKEOVER,
+      task("New task: ", "Before I write the brief: 1. Live site or a local copy first? 2. Do we have the WordPress login?"),
+      answer("1. Live site. 2. Yes, we have the WordPress login."),
+      plan("PLAN READY: change the phone number on 3 pages. Backup first, then check each page. Type go to start."),
+      go("Working: backup saved, starting with the contact page."), POST],
+    done: CC_DONE, never: "Never type go on a plan you have not read, and never paste a password into the chat." },
 
-function card(s, i) {
+  { id: "figma-to-website", title: "Turn a Figma design into a website", short: "The designer is finished; the pages have to become a real site.",
+    icon: '<circle cx="8" cy="8" r="4.5"/><rect x="13" y="13" width="7.5" height="7.5" rx="1.5"/><path d="M16.8 3.5l4 6.5h-8z"/><path d="M4 20l5-5"/>',
+    need: ["The Figma link, shared so we can view it", "Which client it is", "Robin's OK on WordPress or another kind of site"],
+    steps: [OPEN, SITE_FOLDER, TAKEOVER,
+      task("New task: build this Figma design as a WordPress website. Match the design exactly and make every page editable. Figma link: ", "Before I write the brief: 1. Build it on a local copy first? 2. Deadline? 3. Do we have the hosting login?"),
+      answer("1. Yes, local copy first. 2. Friday. 3. Robin has it."),
+      plan("PLAN READY: 6 pages, built section by section to match the design 1:1, on a local copy first. Type go to start."),
+      go("Working: setting up WordPress, then the home page, section by section."), POST],
+    done: CC_DONE, never: "Never ask Claude to improve or restyle the design. The Figma design is the plan and is copied exactly ({{exact}})." },
+
+  { id: "move-to-wordpress", title: "Move a website to WordPress", short: "The site exists already and must become editable in WordPress.",
+    icon: '<rect x="2.5" y="6" width="8" height="12" rx="1.5"/><path d="M12 12h5m-2.2-2.5L17.3 12l-2.5 2.5"/><circle cx="19.5" cy="12" r="2.8"/>',
+    need: ["The address of the website as it is now", "Which client it is"],
+    steps: [OPEN, SITE_FOLDER, TAKEOVER,
+      task("New task: move this website to WordPress. Same look, same page addresses, same Google tracking. Website: ", "Before I write the brief: 1. Do we have the current hosting login? 2. Deadline? 3. Any page that must not change?"),
+      answer("1. Yes. 2. End of the month. 3. The booking page must keep working."),
+      plan("PLAN READY: copy all 14 pages into WordPress 1:1 on a local copy, keep every page address, switch over only after your OK. Type go to start."),
+      go("Working: backup of the current site saved, building the WordPress copy."), POST],
+    done: CC_DONE, never: "Never change the {{domain}} or {{hosting}} settings yourself. Switching the real site over is its own step, with its own plan and go." },
+
+  { id: "landing-page", title: "Make a landing page with a working form", short: "A designer's ad page that needs a real form, a thank-you page and tracking.",
+    icon: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 11.5h8"/><rect x="8" y="15" width="8" height="3" rx="1.5"/>',
+    need: ["The designer's files or link", "Which email should get the leads", "Which client it is"],
+    steps: [OPEN, SITE_FOLDER, TAKEOVER,
+      task("New task: make the designer's landing page ready for ads: a lead form that really sends, a thank-you page and tracking. Designer's files: ", "Before I write the brief: 1. Which email gets the leads? 2. Where does it go live? 3. Which tracking: Google, Meta or both?"),
+      answer("1. The client's sales inbox. 2. Their hosting. 3. Both."),
+      plan("PLAN READY: keep the design as is, connect the form, add the thank-you page and tracking, then put it live. Type go to start."),
+      go("Working: form first. I will tell you where to enter the email password yourself."), POST],
+    done: CC_DONE, never: "Never paste the email password into the chat. Claude tells you where to enter it yourself." },
+
+  { id: "check-a-site", title: "Check a site for speed, security or SEO", short: "A health check that only reads. Nothing on the site changes.",
+    icon: '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/><path d="M7.5 10.5l2 2 3.5-4"/>',
+    need: ["The website's address"],
+    steps: [OPEN, SITE_FOLDER, TAKEOVER,
+      { t: "Ask for the check", d: "Click Copy, paste into the message box, add the website address at the end and press Enter. A check only reads, so it needs no plan and no {{go}}. Command Center shows an Open it button: click it.",
+        you: "New task: check this website for speed, security and SEO. Only read it, change nothing, and list what to fix, most important first: ", after: "then add the address",
+        ai: "A read-only check: one chat will do it.", btn: "Open it" },
+      { t: "Wait for the list", d: "The new chat checks the website for speed, safety and {{seo}}, then answers with a list, most important first. Nothing on the site changes. If the new chat first asks you to change its effort setting, do what it says, or ask Robin.",
+        ai: "Checked 6 pages. 1. Slow on phones: 3 very large photos on the home page. 2. Two pages share the same Google title. 3. The contact form has no spam protection." },
+      { t: "Ask about anything unclear", d: "Each item says what is wrong and why it matters. Ask about any item in plain words.",
+        you: "What does number 2 mean, in simple words?", ai: "Google sees two pages with the same name, so it is not sure which one to show. Each page needs its own title." },
+      { t: "Want it fixed?", d: "Fixes are a new task, with a {{plan}} and your {{go}}. Open the job Fix or change something on a website and give this list as the task." }],
+    done: "A list of fixes, most important first, and the website exactly as it was.", never: "Never ask the check chat to fix things. Fixes are a new task, with a plan and your go.", link: "fix-website" },
+
+  { id: "changemaker-video", title: "Make a video for AIIMS Changemaker", short: "A reel or episode: script first, then the video.",
+    icon: '<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M10 9.3v5.4l4.6-2.7z"/>',
+    need: ["The topic of the episode", "The Changemaker folder on your computer"],
+    steps: [OPEN,
+      { t: "Pick the Changemaker folder", d: "In Code, start a new {{chat}}, click the folder button under the message box and choose the Changemaker {{folder}}, then the OpenMontage folder inside it. The video skills only work there. Can't find it? Ask Robin." },
+      { t: "Describe the episode", d: "Click Copy, paste, add the topic in a few words and press Enter.",
+        you: "New Changemaker episode about ", after: "then add the topic. Write the script and the list of scenes first, then wait for my go.",
+        ai: "Here is a 60-second script and 6 scenes, upright for phones. Type go to make the first version, or tell me what to change." },
+      { t: "Change the script in plain words", d: "Say what you want different. Claude rewrites it and asks again.",
+        you: "Make the opening shorter and end with the AIIMS logo.", ai: "Done: the opening is now 4 seconds and the AIIMS ending comes last. Type go when you are happy." },
+      { t: "Type go", d: "Claude makes the first version: voice, captions, music and the AIIMS ending.", you: "go", ai: "Making the first version now." },
+      { t: "Watch the first version", d: "Claude tells you where the video file is. Watch it to the end and ask for changes the same way, in plain words.",
+        ai: "First version ready: 58 seconds. The file is in this episode's folder." }],
+    done: "A video you have watched to the end, with the AIIMS ending last.", never: "Never use music, photos or clips you don't have the rights to." },
+
+  { id: "new-app", title: "Build a new app or tool", short: "An idea with no design yet: a small app, a calculator, an internal tool.",
+    icon: '<rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><path d="M16.5 13.5v6M13.5 16.5h6"/>',
+    need: ["What the app should do, in a few sentences", "A new empty folder named after it"],
+    steps: [OPEN,
+      { t: "Make and pick a new folder", d: "Make a new empty {{folder}} named after the app (ask Robin where it should live), then, in Code, start a new {{chat}}, click the folder button under the message box and choose it." },
+      { t: "Type take over", d: "In an empty folder this sets up {{cc}} for the new project. If it first asks you to change its effort setting, do what it says, or ask Robin.", you: "take over", ai: "New project set up and its notes made. Send me the first task." },
+      { t: "Describe the app", d: "Click Copy, paste, then describe the app in a few plain sentences: who uses it and what it should do.",
+        you: "New task: build a small app that ", after: "then describe it",
+        ai: "Before I write the brief: 1. Who will use it? 2. Phone, computer or both? 3. Does it need a login?" },
+      answer("1. Our team. 2. Both. 3. No login."),
+      plan("PLAN READY: one page with the calculator and a saved history, designed fresh, checked on phone and computer. Type go to start."),
+      go("Working: building the first screen."),
+      { t: "Try it, then ask for changes", d: "When the checks pass, Claude tells you how to open the app. Try it. Ask for changes in plain words: each change gets its own short {{plan}} and {{go}}.",
+        ai: "Ready to try: open the link I just gave you. Tell me what to change." }],
+    done: "The app opens and does what you asked, and the chat's title starts with ✓ DONE.", never: "Never put real customer names, emails or payment details into a test app." },
+
+  { id: "end-of-day", title: "Write the end-of-day report", short: "One word saves what you did today.",
+    icon: '<path d="M19.5 14.5A8 8 0 1 1 9.5 4.5a6.5 6.5 0 0 0 10 10z"/><path d="M16 4.5h4M18 2.5v4"/>',
+    need: ["The chat of a project you worked on today"],
+    steps: [OPEN,
+      { t: "Open today's project chat", d: "Open the {{chat}} you used today from the list on the left. Or, in Code, start a new chat, click the folder button under the message box and choose that project's {{folder}}." },
+      { t: "Type EOD", d: "EOD means end of day. Claude writes today's lines into the project's notes.",
+        you: "EOD", ai: "End of day saved: 3 lines for today, and the project notes are up to date." },
+      { t: "Add what is missing", d: "Read the lines. Missing something, like a phone call? Say it in plain words.",
+        you: "Add: called the client about the new logo.", ai: "Added to today's end-of-day lines." }],
+    done: "Today's lines are saved in the project's end-of-day notes.", never: "Never write passwords or private client details in the end-of-day notes." }
+];
+
+const ASK = {
+  start: { q: "What are you starting from?", opts: [["A Figma design", "figma-to-website"], ["A website that already exists", "site"], ["A designer's ad page", "landing-page"], ["Just an idea", "idea"], ["My work day is done", "end-of-day"]] },
+  site: { q: "What should happen to the website?", opts: [["Change or fix something", "fix-website"], ["Move it to WordPress", "move-to-wordpress"], ["Check how good it is", "check-a-site"]] },
+  idea: { q: "What is the idea?", opts: [["An app or a tool", "new-app"], ["A Changemaker video", "changemaker-video"]] }
+};
+const HELP_ICON = '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.6 2.2c-.7.4-1.1.9-1.1 1.8v.4M12 17.2h.01"/>';
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[c]));
+const plain = s => String(s).replace(/\{\{(\w+)(?:\|([^}]+))?\}\}/g, (m, k, l) => l || (TERMS[k] ? TERMS[k][0] : k));
+const rich = s => esc(s).replace(/\{\{(\w+)(?:\|([^}]+))?\}\}/g, (m, k, l) => TERMS[k] ? `<button type="button" class="term" data-t="${k}" aria-expanded="false" aria-controls="tip">${esc(l || TERMS[k][0])}</button>` : esc(l || k));
+const icon = p => `<svg viewBox="0 0 24 24" aria-hidden="true">${p}</svg>`;
+
+let ticks = {};
+try { ticks = JSON.parse(localStorage.getItem("aiims-guide-ticks") || "{}") || {}; } catch (e) { ticks = {}; }
+const saveTicks = () => { try { localStorage.setItem("aiims-guide-ticks", JSON.stringify(ticks)); } catch (e) {} };
+const cur = { job: null, step: 0, ask: null };
+
+function tiles() {
+  $("jobs").innerHTML = JOBS.map(j => `<button type="button" class="job" id="tile-${j.id}" data-job="${j.id}">${icon(j.icon)}<b>${esc(j.title)}</b><small>${esc(j.short)}</small></button>`).join("")
+    + `<button type="button" class="job help" id="tile-not-sure" data-job="not-sure">${icon(HELP_ICON)}<b>Not sure which one?</b><small>Answer 2 quick questions and we open the right steps.</small></button>`;
+}
+
+function chat(s) {
+  const me = s.you ? `<div class="me"><pre>${esc(s.you)}</pre>${s.after ? `<em>${esc(s.after)}</em>` : ""}<button type="button" class="copy" data-copy="${esc(s.you)}">Copy</button></div>` : "";
+  const ai = s.ai ? `<div class="ai"><p>${esc(s.ai).replace(/ (\d)\. (?=[A-Z])/g, "\n$1. ")}${s.btn ? `<br><u>${esc(s.btn)}</u>` : ""}</p></div>` : "";
+  const body = me || ai ? me + ai : `<p class="nothing">Nothing to type in this step.</p>`;
+  return `<div class="app" aria-label="Example of the Claude app"><header><i></i><i></i><i></i><b>Claude</b> Code</header><div class="msgs">${body}</div></div>`;
+}
+
+function showJob(id, step, scroll) {
+  const j = JOBS.find(x => x.id === id); if (!j) return;
+  cur.job = j; cur.ask = null; cur.step = Math.max(0, Math.min(step || 0, j.steps.length - 1));
+  const t = ticks[j.id] || [];
+  const s = j.steps[cur.step], n = cur.step + 1, total = j.steps.length;
+  const rail = j.steps.map((x, i) => `<li class="${i === cur.step ? "on" : ""} ${t[i] ? "ticked" : ""}"><input type="checkbox" id="rt-${i}" data-tick="${i}" ${t[i] ? "checked" : ""} aria-label="Step ${i + 1} done"><button type="button" data-step="${i}" aria-label="Step ${i + 1}: ${esc(plain(x.t))}" ${i === cur.step ? 'aria-current="step"' : ""}><i>${i + 1}</i><span>${esc(plain(x.t))}</span></button></li>`).join("");
+  const doneCount = t.filter(Boolean).length;
+  $("recipe-in").innerHTML = `
+    <div class="rhead"><div class="rtitle"><h2 id="recipe-h" tabindex="-1">${esc(j.title)}</h2>
+      <div class="need"><b>You need:</b>${j.need.map(x => `<span>${esc(x)}</span>`).join("")}</div></div>
+      <div class="racts"><button type="button" class="btn" id="reset">Start over</button><button type="button" class="btn" id="alljobs">All jobs</button></div></div>
+    <div class="rgrid">
+      <ol class="rail" aria-label="Steps">${rail}</ol>
+      <div class="stage fade" id="stage">
+        <div class="bar" aria-hidden="true"><span style="width:${Math.round(n / total * 100)}%"></span></div>
+        <p class="count">Step ${n} of ${total} · ${doneCount} ticked</p>
+        <div class="sgrid">
+          <div class="say">
+            <div class="shead"><span class="num" aria-hidden="true">${n}</span><h3>${esc(plain(s.t))}</h3></div>
+            <p>${rich(s.d)}</p>
+            ${j.link && cur.step === total - 1 ? `<p><button type="button" class="btn dark" data-open="${j.link}">Open: Fix or change something</button></p>` : ""}
+            <label class="tick"><input type="checkbox" id="tick-now" ${t[cur.step] ? "checked" : ""}> I did this step</label>
+          </div>
+          ${chat(s)}
+        </div>
+        <div class="nav"><button type="button" class="btn" id="back" ${cur.step === 0 ? "disabled" : ""}>Back</button><span class="keys">Arrow keys move between steps</span><button type="button" class="btn dark" id="next" ${n === total ? "disabled" : ""}>${n === total ? "Last step" : "Next step"}</button></div>
+      </div>
+    </div>
+    <div class="ends"><div><b>Done looks like this</b><p>${rich(j.done)}</p></div><div class="never"><b>Never</b><p>${rich(j.never)}</p></div></div>`;
+  $("recipe").hidden = false;
+  document.querySelectorAll(".job").forEach(b => b.setAttribute("aria-current", b.dataset.job === id ? "true" : "false"));
+  if (location.hash !== "#" + id) setHash("#" + id);
+  if (scroll) { $("recipe").scrollIntoView({ block: "start" }); $("recipe-h").focus({ preventScroll: true }); }
+}
+
+function showAsk(key, scroll) {
+  cur.job = null; cur.ask = key;
+  const a = ASK[key];
+  $("recipe-in").innerHTML = `<div class="rhead"><div class="rtitle"><h2 id="recipe-h" tabindex="-1">Not sure which one?</h2><p>${key === "start" ? "Question 1 of 2." : "Question 2 of 2."} Tap the answer that fits best.</p></div>
+    <div class="racts">${key !== "start" ? '<button type="button" class="btn" data-ask="start">Back</button>' : ""}<button type="button" class="btn" id="alljobs">All jobs</button></div></div>
+    <div class="stage ask fade"><h3>${esc(a.q)}</h3><div class="opts">${a.opts.map(([l, v]) => `<button type="button" class="btn" ${ASK[v] ? `data-ask="${v}"` : `data-open="${v}"`}>${esc(l)}</button>`).join("")}</div></div>`;
+  $("recipe").hidden = false;
+  document.querySelectorAll(".job").forEach(b => b.setAttribute("aria-current", b.dataset.job === "not-sure" ? "true" : "false"));
+  if (location.hash !== "#not-sure") setHash("#not-sure");
+  if (scroll) { $("recipe").scrollIntoView({ block: "start" }); $("recipe-h").focus({ preventScroll: true }); }
+}
+
+function setHash(h) { try { history.replaceState(null, "", h); } catch (e) {} }
+function closeRecipe() {
+  cur.job = null; cur.ask = null; $("recipe").hidden = true;
+  document.querySelectorAll(".job").forEach(b => b.setAttribute("aria-current", "false"));
+  setHash(location.href.split("#")[0]);
+  $("jobs").scrollIntoView({ block: "start" }); $("tile-fix-website").focus({ preventScroll: true });
+}
+
+function setTick(i, on) {
+  const id = cur.job.id; const t = ticks[id] || (ticks[id] = []);
+  t[i] = on; saveTicks(); showJob(id, cur.step, false);
+}
+
+function route() {
+  const h = decodeURIComponent(location.hash.slice(1));
+  if (h === "not-sure") showAsk("start", true);
+  else if (JOBS.some(j => j.id === h)) showJob(h, 0, true);
+  else if (h === "developers") $("developers").open = true;
+}
+
+async function copyText(b) {
+  const text = b.dataset.copy;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch (e) {
+    const pre = b.closest(".me, .sample")?.querySelector("pre");
+    if (pre) { const r = document.createRange(); r.selectNodeContents(pre); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
+    b.textContent = "Selected: press Ctrl+C";
+  }
+  setTimeout(() => { b.textContent = "Copy"; }, 1800);
+}
+
+const tip = $("tip"); let tipFrom = null;
+function openTip(b) {
+  const k = b.dataset.t; const v = TERMS[k]; if (!v) return;
+  tip.style.left = "0px"; tip.style.top = "0px"; tip.hidden = false; tip.innerHTML = `<b>${esc(v[0])}</b>${esc(v[1])}`; tipFrom = b; b.setAttribute("aria-expanded", "true"); b.setAttribute("aria-describedby", "tip");
+  const r = b.getBoundingClientRect(), w = tip.offsetWidth;
+  const left = Math.max(16, Math.min(r.left + scrollX, scrollX + document.documentElement.clientWidth - w - 16));
+  tip.style.left = left + "px"; tip.style.top = (r.bottom + scrollY + 8) + "px";
+}
+function closeTip(back) {
+  if (tip.hidden) return; tip.hidden = true;
+  if (tipFrom) { tipFrom.setAttribute("aria-expanded", "false"); tipFrom.removeAttribute("aria-describedby"); if (back) tipFrom.focus(); }
+  tipFrom = null;
+}
+
+function glossary() {
+  $("gloss").innerHTML = Object.entries(TERMS).map(([k, v]) => `<div id="g-${k}" data-g="${k}"><dt>${esc(v[0])}</dt><dd>${esc(v[1])}</dd></div>`).join("");
+}
+
+const devState = { g: "all" };
+function devCard(s, i) {
   const tags = [];
-  if (s.ver) tags.push(`<span class="tag ver">${esc(s.ver)}</span>`);
-  if (s.isNew) tags.push(`<span class="tag new">new</span>`);
+  if (s.ver) tags.push(`<span class="tag">${esc(s.ver)}</span>`);
+  if (s.isNew) tags.push(`<span class="tag">new</span>`);
   if (s.guardTag) tags.push(`<span class="tag guard">never on 1:1 builds</span>`);
   if (s.guard) tags.push(`<span class="tag guard">1:1 build</span>`);
-  return `<article class="card">
-    <div class="top"><h3>${esc(s.name)}</h3>${tags.join("")}</div>
-    <p class="what">${esc(s.what)}</p>
-    <dl>
-      <dt>When</dt><dd>${esc(s.when)}</dd>
-      ${s.not ? `<dt>Not for</dt><dd>${esc(s.not)}</dd>` : ""}
-      <dt>Start</dt><dd>${s.start}</dd>
-    </dl>
-    <div class="sample">
-      <div class="sample-head"><span>Sample prompt</span><button class="copy" type="button" id="copy-${i}" data-i="${i}">Copy</button></div>
-      <pre id="sample-${i}">${esc(s.sample)}</pre>
-    </div>
-  </article>`;
+  return `<article class="card"><div class="ctop"><h4>${esc(s.name)}</h4>${tags.join("")}</div><p>${esc(s.what)}</p>
+    <dl><dt>When</dt><dd>${esc(s.when)}</dd>${s.not ? `<dt>Not for</dt><dd>${esc(s.not)}</dd>` : ""}<dt>Start</dt><dd>${s.start}</dd></dl>
+    <div class="sample"><div class="shd"><span>Sample prompt</span><button class="copy" type="button" data-copy="${esc(s.sample)}">Copy</button></div><pre>${esc(s.sample)}</pre></div></article>`;
 }
-
-function render() {
-  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.id === "chip-" + state.g ? "true" : "false"));
-  const q = state.q.trim().toLowerCase();
+function devRender(q) {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.dataset.g === devState.g ? "true" : "false"));
   let shown = 0, html = "";
   GROUPS.forEach(g => {
-    if (state.g !== "all" && state.g !== g.id) return;
-    const items = SKILLS.map((s, i) => [s, i]).filter(([s]) => s.g === g.id &&
-      (!q || [s.name, s.what, s.when, s.not, s.sample].join(" ").toLowerCase().includes(q)));
+    if (devState.g !== "all" && devState.g !== g.id) return;
+    const items = SKILLS.map((s, i) => [s, i]).filter(([s]) => s.g === g.id && (!q || [s.name, s.what, s.when, s.not, s.sample].join(" ").toLowerCase().includes(q)));
     if (!items.length) return;
     shown += items.length;
-    html += `<section class="group"><h2>${esc(g.name)}</h2><p class="where">${esc(g.where)}</p>
-      <div class="grid">${items.map(([s, i]) => card(s, i)).join("")}</div></section>`;
+    html += `<section class="group"><h3>${esc(g.name)}</h3><p class="where">${esc(g.where)}</p><div class="grid">${items.map(([s, i]) => devCard(s, i)).join("")}</div></section>`;
   });
-  groupsEl.innerHTML = html || `<p class="empty">No skill matches "${esc(state.q)}". Try a job word like form, Figma, slow, video.</p>`;
-  groupsEl.style.display = "grid"; groupsEl.style.gap = "28px";
-  countEl.textContent = `${shown} of ${SKILLS.length} skills`;
+  $("groups").innerHTML = html || `<p class="none">No skill matches.</p>`;
+  return shown;
+}
+$("chips").innerHTML = [{ id: "all", name: "All" }, ...GROUPS].map(g => `<button type="button" class="chip" data-g="${g.id}">${esc(g.name)}</button>`).join("");
+
+function search() {
+  const q = $("q").value.trim().toLowerCase();
+  let jobs = 0;
+  JOBS.forEach(j => {
+    const hay = [j.title, j.short, j.need.join(" "), j.done, j.never, ...j.steps.map(s => [s.t, s.d, s.you, s.ai].join(" "))].map(plain).join(" ").toLowerCase();
+    const hit = !q || hay.includes(q); $("tile-" + j.id).hidden = !hit; if (hit) jobs++;
+  });
+  $("tile-not-sure").hidden = !!q && !"not sure which one".includes(q);
+  $("nojob").hidden = jobs > 0 || !$("tile-not-sure").hidden;
+  let words = 0;
+  document.querySelectorAll("#gloss>div").forEach(d => { const hit = !q || d.textContent.toLowerCase().includes(q); d.hidden = !hit; if (hit) words++; });
+  const skills = devRender(q);
+  if (q && skills && !$("developers").open) $("developers").open = true;
+  $("hits").textContent = q ? `${jobs} job${jobs === 1 ? "" : "s"} · ${words} word${words === 1 ? "" : "s"} · ${skills} skill${skills === 1 ? "" : "s"}` : "";
 }
 
-document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
-groupsEl.addEventListener("click", async e => {
-  const b = e.target.closest(".copy"); if (!b) return;
-  const text = SKILLS[+b.dataset.i].sample;
-  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
-  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("sample-" + b.dataset.i)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Selected: press Ctrl+C"; }
-  setTimeout(() => { b.textContent = "Copy"; }, 1800);
+document.addEventListener("click", e => {
+  const b = e.target.closest("button, input[data-tick]");
+  if (!b) { if (!e.target.closest("#tip")) closeTip(false); return; }
+  if (b.classList.contains("term")) { e.stopPropagation(); if (tipFrom === b) closeTip(false); else openTip(b); return; }
+  closeTip(false);
+  if (b.dataset.copy !== undefined) return copyText(b);
+  if (b.dataset.job) return b.dataset.job === "not-sure" ? showAsk("start", true) : showJob(b.dataset.job, 0, true);
+  if (b.dataset.ask) return showAsk(b.dataset.ask, true);
+  if (b.dataset.open) return showJob(b.dataset.open, 0, true);
+  if (b.dataset.step) { const i = b.dataset.step; showJob(cur.job.id, +i, false); document.querySelector(`.rail button[data-step="${i}"]`).focus(); return; }
+  if (b.dataset.tick !== undefined) { const i = b.dataset.tick; setTick(+i, b.checked); $("rt-" + i).focus(); return; }
+  if (b.dataset.g) { devState.g = b.dataset.g; devRender($("q").value.trim().toLowerCase()); return; }
+  if (b.id === "next" && cur.job) { showJob(cur.job.id, cur.step + 1, false); ($("next").disabled ? $("back") : $("next")).focus(); return; }
+  if (b.id === "back" && cur.job) { showJob(cur.job.id, cur.step - 1, false); ($("back").disabled ? $("next") : $("back")).focus(); return; }
+  if (b.id === "alljobs") return closeRecipe();
+  if (b.id === "reset" && cur.job) { delete ticks[cur.job.id]; saveTicks(); showJob(cur.job.id, 0, false); $("reset").focus(); }
 });
-render();
+document.addEventListener("change", e => { if (e.target.id === "tick-now" && cur.job) { setTick(cur.step, e.target.checked); $("tick-now").focus(); } });
+document.addEventListener("keydown", e => {
+  if (e.key === "Escape") { closeTip(true); return; }
+  if (!cur.job || e.altKey || e.ctrlKey || e.metaKey) return;
+  const a = document.activeElement;
+  if (a && (a.matches("input[type=search], input[type=text], textarea") || !$("recipe").contains(a) && a !== document.body)) return;
+  if (e.key === "ArrowRight" && cur.step < cur.job.steps.length - 1) { e.preventDefault(); showJob(cur.job.id, cur.step + 1, false); ($("next").disabled ? $("back") : $("next")).focus(); }
+  if (e.key === "ArrowLeft" && cur.step > 0) { e.preventDefault(); showJob(cur.job.id, cur.step - 1, false); $("back").disabled ? $("next").focus() : $("back").focus(); }
+});
+addEventListener("resize", () => closeTip(false));
+$("q").addEventListener("input", search);
+addEventListener("hashchange", route);
+
+tiles(); glossary(); devRender(""); route();
+}
 </script>
 </body>
 </html>
