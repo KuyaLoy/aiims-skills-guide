@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Every AiiMS skill: what it does, when to use it, how to start it, and a sample prompt.">
+<title>AiiMS Skills Field Guide</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=Sora:wght@600;700&display=swap">
+<style>
+/* Layout: a workshop reference card rack: a sticky search bar, then one band per job, cards in an auto-fit grid. */
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --ink: #161a22;
+  --muted: #5a6273;
+  --line: #dde1e8;
+  --accent: #1f5fbf;
+  --accent-soft: #e6eefb;
+  --guard: #a13a1c;
+  --guard-soft: #fbece6;
+  --new: #1d7a4f;
+  --new-soft: #e4f4ec;
+  --code-bg: #eef1f5;
+  --font-display: "Sora", "Segoe UI", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #11141a; --surface: #191d25; --ink: #e8ebf1; --muted: #9aa3b5; --line: #2b313d;
+    --accent: #7aa7f0; --accent-soft: #1d2a42; --guard: #f0a184; --guard-soft: #3a2119;
+    --new: #74d0a2; --new-soft: #17322a; --code-bg: #222835; color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #11141a; --surface: #191d25; --ink: #e8ebf1; --muted: #9aa3b5; --line: #2b313d;
+  --accent: #7aa7f0; --accent-soft: #1d2a42; --guard: #f0a184; --guard-soft: #3a2119;
+  --new: #74d0a2; --new-soft: #17322a; --code-bg: #222835; color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55;
+  padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+.wrap { max-width: 1180px; margin: 0 auto; padding-block: 28px 64px; display: grid; gap: 28px; }
+header.intro { display: grid; gap: 10px; }
+h1 { font-family: var(--font-display); font-size: clamp(1.7rem, 3.4vw, 2.4rem); line-height: 1.15; margin: 0; text-wrap: balance; }
+.lede { color: var(--muted); max-width: 68ch; margin: 0; }
+.meta { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+.rules { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.rule { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px 16px; display: grid; gap: 4px; }
+.rule b { font-family: var(--font-display); font-size: 14.5px; }
+.rule p { margin: 0; color: var(--muted); font-size: 14px; }
+.rule.guard { border-color: var(--guard); background: var(--guard-soft); }
+.rule.guard b { color: var(--guard); }
+.bar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5; background: var(--bg);
+  padding-block: 10px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line);
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+#q {
+  flex: 1 1 240px; min-width: 0; font: inherit; color: var(--ink); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 8px; padding: 9px 12px;
+}
+#q:focus-visible, .chip:focus-visible, .copy:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.chip {
+  font: 500 13px var(--font-body); color: var(--muted); background: var(--surface); border: 1px solid var(--line);
+  border-radius: 999px; padding: 6px 12px; cursor: pointer;
+}
+.chip[aria-pressed="true"] { color: var(--accent); border-color: var(--accent); background: var(--accent-soft); }
+.count { font-family: var(--font-mono); font-size: 12.5px; color: var(--muted); }
+section.group { display: grid; gap: 12px; }
+section.group > h2 { font-family: var(--font-display); font-size: 1.25rem; margin: 0; }
+section.group > p.where { margin: -6px 0 0; color: var(--muted); font-size: 14px; max-width: 80ch; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(330px, 1fr)); gap: 12px; }
+@media (max-width: 420px) { .grid { grid-template-columns: 1fr; } }
+article.card {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 16px;
+  display: grid; gap: 10px; align-content: start;
+}
+.top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.top h3 { font-family: var(--font-mono); font-weight: 500; font-size: 15.5px; margin: 0; }
+.tag { font: 500 11.5px var(--font-body); letter-spacing: .04em; text-transform: uppercase; padding: 2px 8px; border-radius: 999px; background: var(--code-bg); color: var(--muted); }
+.tag.ver { text-transform: none; letter-spacing: 0; font-family: var(--font-mono); }
+.tag.guard { background: var(--guard-soft); color: var(--guard); }
+.tag.new { background: var(--new-soft); color: var(--new); }
+.what { margin: 0; }
+dl { margin: 0; display: grid; grid-template-columns: 74px 1fr; gap: 6px 10px; font-size: 14px; }
+dt { color: var(--muted); font-weight: 500; }
+dd { margin: 0; }
+code, .run { font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 4px; padding: 1px 5px; }
+.sample { display: grid; gap: 6px; }
+.sample-head { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.sample-head span { font-size: 12.5px; color: var(--muted); font-weight: 500; }
+.copy { font: 500 12.5px var(--font-body); color: var(--accent); background: transparent; border: 1px solid var(--line); border-radius: 6px; padding: 3px 10px; cursor: pointer; }
+.sample pre {
+  margin: 0; font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 8px;
+  padding: 10px 12px; white-space: pre-wrap; word-break: break-word;
+}
+.empty { color: var(--muted); padding: 24px 0; }
+footer { color: var(--muted); font-size: 13.5px; display: grid; gap: 6px; border-top: 1px solid var(--line); padding-top: 16px; }
+footer pre { margin: 0; font-family: var(--font-mono); font-size: 12.5px; background: var(--code-bg); border-radius: 8px; padding: 10px 12px; overflow-x: auto; }
+@media (prefers-reduced-motion: no-preference) { .copy { transition: background .15s; } }
+</style>
+<style>html{color-scheme:light dark}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="intro">
+    <h1>AiiMS Skills Field Guide</h1>
+    <p class="lede">Every skill we run, what it is for, when to reach for it, how to start it in Claude, Codex and Antigravity, and a prompt you can copy. Search a job ("form", "Figma", "video") or filter by group.</p>
+    <div class="meta">Updated 3 Dec 2026, 17:56 · zoho 3.0.7 · convert-to-wordpress 0.14.2 · figma-to-wordpress 0.6.2 · landing-page 0.2.2 · handoff 1.3.3</div>
+  </header>
+
+  <div class="rules" aria-label="Ground rules">
+    <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
+    <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
+    <div class="rule"><b>Plan, go, build</b><p>No change before you type <code>go</code> on the plan in the task tab. A Zoho comment is always shown to you as a draft first.</p></div>
+    <div class="rule"><b>How each tool calls a skill</b><p>Claude: describe the job or type <code>/name</code>. Codex: <code>$name</code>. Antigravity: <code>/name</code>.</p></div>
+  </div>
+
+  <div class="bar" role="search">
+    <input id="q" type="search" placeholder="Search a job or skill: form, Figma, slow page, captions…" aria-label="Search skills">
+    <div class="chips" id="chips"></div>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+
+  <main id="groups"></main>
+
+  <footer>
+    <div>Keep every tool in sync after a release: this one command pulls the third-party clones and copies all skills to Antigravity (restart Antigravity after it).</div>
+    <pre>powershell -ExecutionPolicy Bypass -File "D:\laragon\www\skills-update\tools\update-skills.ps1"</pre>
+    <div>Codex and Antigravity get the full update prompt in <code>tools\update-prompt.md</code>. Source of this page: <code>tasks\skills-check-1203\skills-guide.html</code> in the skills-update project.</div>
+  </footer>
+</div>
+
+<script>
+const GROUPS = [
+  { id: "ours", name: "Our build skills", where: "Written by us (KuyaLoy on GitHub). Installed in Claude, Codex and Antigravity." },
+  { id: "helpers", name: "Helpers for apps and code", where: "Added 3 Dec 2026. Our build skills call these for the task only." },
+  { id: "quality", name: "Web quality and WordPress", where: "Checks and fixes on a site that already exists. Used by our skills' QA steps." },
+  { id: "video", name: "Changemaker video", where: "In Claude these load only in D:\\laragon\\www\\changemaker\\OpenMontage (open your video chat there). Codex and Antigravity have them everywhere." }
+];
+
+const SKILLS = [
+  { g: "ours", name: "zoho-command-center", ver: "3.0.7",
+    what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment.",
+    when: "Any Zoho task, any client project, or a new empty project folder.",
+    not: "Inside a task tab, never ask it to act as Command Center.",
+    start: "Claude: <code>take over</code> · Codex: <code>$zoho-command-center take over</code> · Antigravity: <code>/zoho-command-center take over</code>",
+    sample: "take over" },
+  { g: "ours", name: "convert-to-wordpress", ver: "0.14.2",
+    what: "Rebuilds an existing site (HTML, Next.js, React, Astro, Vue) as a 1:1 WordPress site: same design, URLs, SEO and tracking, every page in ACF PRO, forms in Contact Form 7.",
+    when: "A live site built outside WordPress has to move to WordPress.",
+    not: "A Figma design (use figma-to-wordpress) or a single landing page (use landing-page).",
+    start: "Describe the job, or <code>/convert-to-wordpress</code>",
+    sample: "Convert https://example.com to WordPress 1:1. Keep every URL, the SEO titles and the GA4 tag. Forms in Contact Form 7 with our lead attribution.", guard: true },
+  { g: "ours", name: "figma-to-wordpress", ver: "0.6.2",
+    what: "Builds a Figma design 1:1 as a WordPress site (ACF PRO, CF7, Yoast) or a Next.js site, phase by phase with a progress page and QA until 0.",
+    when: "You have a Figma file or link that has to become a website.",
+    not: "A site that already exists (convert-to-wordpress).",
+    start: "Paste the Figma link and say WordPress or Next.js",
+    sample: "Build this Figma design in WordPress, every page editable in ACF: https://www.figma.com/design/<file>/<name>", guard: true },
+  { g: "ours", name: "landing-page", ver: "0.2.2",
+    what: "Turns a designer's landing page (mostly vibe-coded Next.js, sometimes HTML or Figma) into a production page: a lead form that really sends, attribution, tracking, noindex thank-you page, deploy to Vercel or cPanel.",
+    when: "One landing page that needs a working form and a deploy.",
+    not: "Multi-page sites (figma-to-wordpress or convert-to-wordpress).",
+    start: "Describe the job, or <code>/landing-page</code>",
+    sample: "Finish the designer's Next.js landing page in this folder: working lead form with nodemailer over SMTP, thank-you page with the conversion event, then deploy to Vercel.", guard: true },
+  { g: "ours", name: "handoff", ver: "1.3.3",
+    what: "Keeps handoff.md (full log) and ai-handoff-summary.md (short AI brief) at every project root, plus the daily EOD log.",
+    when: "Runs by itself at the start and end of every session. Ask it directly for an EOD or before switching AI tools.",
+    not: "Never put passwords or keys in these files.",
+    start: "Automatic · or say <code>EOD</code> / <code>update the handoff</code>",
+    sample: "EOD" },
+
+  { g: "helpers", name: "impeccable", ver: "4.13.1", guardTag: true,
+    what: "Design vocabulary for apps and pages that have no design: design, polish, bolder, critique, audit.",
+    when: "Your own apps or tools with no designer behind them.",
+    not: "Any 1:1 build (Figma, designer code, existing site).",
+    start: "<code>/impeccable</code> or ask to polish or critique a screen",
+    sample: "Use impeccable to critique the dashboard in src/app/page.tsx, then polish the top 3 issues." },
+  { g: "helpers", name: "unslop-anything", ver: "3 Dec", guardTag: true,
+    what: "Finds and fixes UI that looks AI-made or templated, on web and mobile apps (React, Next.js, SwiftUI, Flutter and more).",
+    when: "Before an own app goes live, as a review.",
+    not: "Client builds that copy a design 1:1.",
+    start: "<code>/unslop-anything review</code>",
+    sample: "/unslop-anything review the onboarding screens in this app and list what looks generic." },
+  { g: "helpers", name: "hallmark", ver: "3 Dec", isNew: true, guardTag: true,
+    what: "Builds new pages that don't look AI-made: 50 themes, real credited photos, and a browser check (sloplint) for AI tells at 8 widths.",
+    when: "A new page or app with no design yet. In Claude, Codex and Antigravity. Its browser check needs puppeteer-core and Chrome; without them the static checks still run.",
+    not: "Never on an existing design unless you name it (it says so itself), never on a 1:1 build.",
+    start: "<code>/hallmark &lt;what to build&gt;</code>",
+    sample: "/hallmark a booking page for a small plumbing business: service picker, date, contact form." },
+  { g: "helpers", name: "security-and-hardening", ver: "3 Dec",
+    what: "OWASP-based hardening: user input, logins, sessions, uploads, API calls, dependency audits, privacy.",
+    when: "Any form, login, upload or API work, and every app before go-live.",
+    not: "A full third-party style audit of a whole codebase (security-audit).",
+    start: "Ask to harden or check a feature",
+    sample: "Check the contact form handler for security issues: input validation, spam, header injection, file uploads." },
+  { g: "helpers", name: "security-audit", ver: "3 Dec", isNew: true,
+    what: "Cloudflare's deep audit: maps the code, hunts by attack class, and gives every finding to a separate agent to disprove before it counts.",
+    when: "A security re-audit task on a whole site or repo. Heavy: it runs many sub-agents. In Claude and Codex.",
+    not: "Quick checks while building (security-and-hardening).",
+    start: "<code>security audit this codebase</code>",
+    sample: "security audit this codebase, output to D:\\audits\\<site>" },
+  { g: "helpers", name: "diagnosing-bugs", ver: "3 Dec",
+    what: "A disciplined loop for hard bugs and slow pages: build a way to reproduce it, narrow it down, then fix.",
+    when: "Something is broken, throwing or slow and the cause isn't obvious.",
+    not: "Simple typos or known fixes.",
+    start: "Say <code>diagnose</code> or <code>debug this</code>",
+    sample: "Diagnose why the checkout page takes 6 seconds to load on mobile." },
+  { g: "helpers", name: "vercel-react-best-practices", ver: "1.0.0",
+    what: "React and Next.js performance rules from Vercel: data fetching, bundle size, rendering.",
+    when: "Writing or reviewing React / Next.js code.",
+    not: "WordPress builds.",
+    start: "Automatic on Next.js work",
+    sample: "Review app/ for React and Next.js performance problems and fix the biggest three." },
+  { g: "helpers", name: "shadcn", ver: "3 Dec",
+    what: "Adds, fixes and styles shadcn/ui components and projects.",
+    when: "Apps built on shadcn/ui (has components.json).",
+    not: "Sites without shadcn.",
+    start: "Ask for a shadcn component",
+    sample: "Add a shadcn data table with sorting and a search box for the leads list." },
+
+  { g: "quality", name: "web-quality-audit", ver: "",
+    what: "One audit across performance, accessibility, SEO, best practices and agent browsing.",
+    when: "A site needs a full quality check before or after launch.",
+    not: "", start: "Ask to audit the site",
+    sample: "Audit https://example.com for web quality and list fixes by impact." },
+  { g: "quality", name: "performance", ver: "",
+    what: "Speeds up loading: images, scripts, caching, fonts.",
+    when: "\"The site is slow\".", not: "", start: "Ask to speed up the site",
+    sample: "Speed up the homepage of this site. Measure before and after." },
+  { g: "quality", name: "core-web-vitals", ver: "",
+    what: "Fixes LCP, INP and CLS using field and lab data.",
+    when: "Search Console or PageSpeed shows poor Core Web Vitals.", not: "", start: "Ask to fix LCP / CLS / INP",
+    sample: "Fix the layout shift on mobile on the services page." },
+  { g: "quality", name: "accessibility", ver: "",
+    what: "WCAG 2.2 audit and fixes: keyboard, screen readers, contrast, forms.",
+    when: "Accessibility review or a client asks for WCAG.", not: "", start: "Ask for an a11y audit",
+    sample: "Run an accessibility audit on the contact page and fix what fails WCAG AA." },
+  { g: "quality", name: "seo", ver: "",
+    what: "Meta tags, structured data, sitemaps, search visibility.",
+    when: "SEO setup or review.", not: "", start: "Ask to improve SEO",
+    sample: "Add LocalBusiness structured data and check titles and descriptions on every page." },
+  { g: "quality", name: "best-practices", ver: "",
+    what: "Security headers, compatibility and code-quality checks.",
+    when: "A general best-practice or security header review.", not: "", start: "Ask for a best-practices review",
+    sample: "Check this site's security headers and fix what is missing in .htaccess." },
+  { g: "quality", name: "wp-performance / wp-wpcli-and-ops", ver: "",
+    what: "WordPress back end: profiling, slow queries, autoload, cron, caching; and safe WP-CLI work (search-replace, db export).",
+    when: "A slow WordPress admin or front end; any WP-CLI operation.", not: "", start: "Describe the WordPress problem",
+    sample: "Profile why wp-admin is slow on this site using WP-CLI and fix the worst autoloaded options." },
+  { g: "quality", name: "wp-plugin-development / wp-phpstan", ver: "",
+    what: "Building WordPress plugins the right way (hooks, nonces, capabilities) and checking them with PHPStan.",
+    when: "Writing or fixing a custom plugin.", not: "", start: "Describe the plugin",
+    sample: "Write a small plugin that adds UTM fields to every CF7 form, with nonces and sanitising." },
+
+  { g: "video", name: "hyperframes", ver: "official",
+    what: "HyperFrames: HTML-based video scenes and renders (with hyperframes-cli, registry, media-use, slideshow, style-sampling, reverse-any-video).",
+    when: "Making an AIIMS / Changemaker reel. Open the chat in changemaker\\OpenMontage.",
+    not: "Website work.", start: "Describe the reel",
+    sample: "Make a 60-second vertical reel (1080x1920) with HyperFrames: hook, 3 tips, AIIMS outro last." },
+  { g: "video", name: "motion-doctrine · seam-craft · cut-the-curve · captions-overlay", ver: "official",
+    what: "After Effects-style motion rules: easing, cuts between scenes, caption plates.",
+    when: "Polishing motion and captions on a reel.", not: "Website animation (they would restyle a 1:1 build).",
+    start: "Ask for motion or caption polish",
+    sample: "Apply motion-doctrine to the intro and add captions-overlay subtitles, one plate per line." },
+  { g: "video", name: "remotion-*", ver: "official",
+    what: "Remotion (React video): create, captions, markup, multimedia, render, studio, best practices.",
+    when: "A video built in Remotion, or converting it to HyperFrames (remotion-to-hyperframes).",
+    not: "", start: "Ask for a Remotion video",
+    sample: "Create a Remotion composition for the web dev tips reel and render it at 30 fps." },
+  { g: "video", name: "anatomy", ver: "3 Dec", isNew: true,
+    what: "Explains an idea by building it as an interactive isometric figure (SVG, optional WebGL). Changemaker folder only.",
+    when: "An explainer scene, e.g. how an attack or a system works. Open the chat in changemaker or changemaker\\OpenMontage.",
+    not: "Client websites.", start: "Ask for an anatomy figure",
+    sample: "Use anatomy to show how a contact-form spam bot reaches the inbox, step by step." },
+  { g: "video", name: "OpenMontage skills", ver: "own",
+    what: "OpenMontage's own set (voice, avatar, image and video generation, editing) for the full video pipeline.",
+    when: "Any Changemaker episode in OpenMontage\\projects\\<name>.", not: "", start: "Open the chat in changemaker\\OpenMontage",
+    sample: "New episode in projects\\aiims-ep6: plan the script, then build the first cut." }
+];
+
+const state = { q: "", g: "all" };
+const chips = document.getElementById("chips");
+const groupsEl = document.getElementById("groups");
+const countEl = document.getElementById("count");
+
+function esc(s) { return String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;" }[c])); }
+
+[{ id: "all", name: "All" }, ...GROUPS].forEach(g => {
+  const b = document.createElement("button");
+  b.className = "chip"; b.type = "button"; b.id = "chip-" + g.id; b.textContent = g.name;
+  b.setAttribute("aria-pressed", g.id === state.g ? "true" : "false");
+  b.addEventListener("click", () => { state.g = g.id; render(); });
+  chips.appendChild(b);
+});
+
+function card(s, i) {
+  const tags = [];
+  if (s.ver) tags.push(`<span class="tag ver">${esc(s.ver)}</span>`);
+  if (s.isNew) tags.push(`<span class="tag new">new</span>`);
+  if (s.guardTag) tags.push(`<span class="tag guard">never on 1:1 builds</span>`);
+  if (s.guard) tags.push(`<span class="tag guard">1:1 build</span>`);
+  return `<article class="card">
+    <div class="top"><h3>${esc(s.name)}</h3>${tags.join("")}</div>
+    <p class="what">${esc(s.what)}</p>
+    <dl>
+      <dt>When</dt><dd>${esc(s.when)}</dd>
+      ${s.not ? `<dt>Not for</dt><dd>${esc(s.not)}</dd>` : ""}
+      <dt>Start</dt><dd>${s.start}</dd>
+    </dl>
+    <div class="sample">
+      <div class="sample-head"><span>Sample prompt</span><button class="copy" type="button" id="copy-${i}" data-i="${i}">Copy</button></div>
+      <pre id="sample-${i}">${esc(s.sample)}</pre>
+    </div>
+  </article>`;
+}
+
+function render() {
+  document.querySelectorAll(".chip").forEach(c => c.setAttribute("aria-pressed", c.id === "chip-" + state.g ? "true" : "false"));
+  const q = state.q.trim().toLowerCase();
+  let shown = 0, html = "";
+  GROUPS.forEach(g => {
+    if (state.g !== "all" && state.g !== g.id) return;
+    const items = SKILLS.map((s, i) => [s, i]).filter(([s]) => s.g === g.id &&
+      (!q || [s.name, s.what, s.when, s.not, s.sample].join(" ").toLowerCase().includes(q)));
+    if (!items.length) return;
+    shown += items.length;
+    html += `<section class="group"><h2>${esc(g.name)}</h2><p class="where">${esc(g.where)}</p>
+      <div class="grid">${items.map(([s, i]) => card(s, i)).join("")}</div></section>`;
+  });
+  groupsEl.innerHTML = html || `<p class="empty">No skill matches "${esc(state.q)}". Try a job word like form, Figma, slow, video.</p>`;
+  groupsEl.style.display = "grid"; groupsEl.style.gap = "28px";
+  countEl.textContent = `${shown} of ${SKILLS.length} skills`;
+}
+
+document.getElementById("q").addEventListener("input", e => { state.q = e.target.value; render(); });
+groupsEl.addEventListener("click", async e => {
+  const b = e.target.closest(".copy"); if (!b) return;
+  const text = SKILLS[+b.dataset.i].sample;
+  try { await navigator.clipboard.writeText(text); b.textContent = "Copied"; }
+  catch { const r = document.createRange(); r.selectNodeContents(document.getElementById("sample-" + b.dataset.i)); const sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent = "Selected: press Ctrl+C"; }
+  setTimeout(() => { b.textContent = "Copy"; }, 1800);
+});
+render();
+</script>
+</body>
+</html>
