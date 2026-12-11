@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="description" content="Pick what you want done and follow plain steps: the AiiMS skills guide for everyone, with every skill for developers at the bottom.">
 <title>AiiMS Skills Field Guide</title>
+<meta name="claude:search" content="A field guide to the team's AI skills: pick what you want done and follow plain steps, then browse every skill with what it is for, when to use it, how to start it and a sample prompt. Works like a handbook or cheat sheet for Claude, Codex and Antigravity skills.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -203,11 +204,12 @@ footer{color:var(--muted);font-size:15px}
       <details class="dev" id="developers">
         <summary>All skills (for developers)</summary>
         <div class="devin">
-          <div class="meta">Updated 3 Dec 2026, 17:56 · zoho 3.0.7 · convert-to-wordpress 0.14.2 · figma-to-wordpress 0.6.2 · landing-page 0.2.2 · handoff 1.3.3</div>
+          <div class="meta">Updated 11 Dec 2026 · zoho 3.1.0 · convert-to-wordpress 0.15.0 · figma-to-wordpress 0.7.0 · landing-page 0.3.0 · handoff 1.3.3</div>
           <div class="rules" aria-label="Ground rules">
             <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
             <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
             <div class="rule"><b>Plan, go, build</b><p>No change before you type <code>go</code> on the plan in the task tab. A Zoho comment is always shown to you as a draft first.</p></div>
+            <div class="rule"><b>One task, one tab</b><p>Claude chats run at a 400k window (<code>/autocompact 400000</code>). At 80% the tab saves and shows <b>Clear and continue here</b>: click it, then type the line it gives in the same tab. No "(2)" tabs.</p></div>
             <div class="rule"><b>How each tool calls a skill</b><p>Claude: describe the job or type <code>/name</code>. Codex: <code>$name</code>. Antigravity: <code>/name</code>.</p></div>
           </div>
           <div class="chips" id="chips"></div>
@@ -236,25 +238,25 @@ const GROUPS = [
 ];
 
 const SKILLS = [
-  { g: "ours", name: "zoho-command-center", ver: "3.0.7",
+  { g: "ours", name: "zoho-command-center", ver: "3.1.0",
     what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment.",
     when: "Any Zoho task, any client project, or a new empty project folder.",
     not: "Inside a task tab, never ask it to act as Command Center.",
     start: "Claude: <code>take over</code> · Codex: <code>$zoho-command-center take over</code> · Antigravity: <code>/zoho-command-center take over</code>",
     sample: "take over" },
-  { g: "ours", name: "convert-to-wordpress", ver: "0.14.2",
+  { g: "ours", name: "convert-to-wordpress", ver: "0.15.0",
     what: "Rebuilds an existing site (HTML, Next.js, React, Astro, Vue) as a 1:1 WordPress site: same design, URLs, SEO and tracking, every page in ACF PRO, forms in Contact Form 7.",
     when: "A live site built outside WordPress has to move to WordPress.",
     not: "A Figma design (use figma-to-wordpress) or a single landing page (use landing-page).",
     start: "Describe the job, or <code>/convert-to-wordpress</code>",
     sample: "Convert https://example.com to WordPress 1:1. Keep every URL, the SEO titles and the GA4 tag. Forms in Contact Form 7 with our lead attribution.", guard: true },
-  { g: "ours", name: "figma-to-wordpress", ver: "0.6.2",
+  { g: "ours", name: "figma-to-wordpress", ver: "0.7.0",
     what: "Builds a Figma design 1:1 as a WordPress site (ACF PRO, CF7, Yoast) or a Next.js site, phase by phase with a progress page and QA until 0.",
     when: "You have a Figma file or link that has to become a website.",
     not: "A site that already exists (convert-to-wordpress).",
     start: "Paste the Figma link and say WordPress or Next.js",
     sample: "Build this Figma design in WordPress, every page editable in ACF: https://www.figma.com/design/<file>/<name>", guard: true },
-  { g: "ours", name: "landing-page", ver: "0.2.2",
+  { g: "ours", name: "landing-page", ver: "0.3.0",
     what: "Turns a designer's landing page (mostly vibe-coded Next.js, sometimes HTML or Figma) into a production page: a lead form that really sends, attribution, tracking, noindex thank-you page, deploy to Vercel or cPanel.",
     when: "One landing page that needs a working form and a deploy.",
     not: "Multi-page sites (figma-to-wordpress or convert-to-wordpress).",
