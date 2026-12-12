@@ -204,7 +204,7 @@ footer{color:var(--muted);font-size:15px}
       <details class="dev" id="developers">
         <summary>All skills (for developers)</summary>
         <div class="devin">
-          <div class="meta">Updated 11 Dec 2026 · zoho 3.2.1 · convert-to-wordpress 0.17.0 · figma-to-wordpress 0.9.0 · landing-page 0.5.0 · handoff 1.3.3</div>
+          <div class="meta">Updated 12 Dec 2026 · zoho 3.3.0 · convert-to-wordpress 0.18.0 · figma-to-wordpress 0.10.0 · landing-page 0.6.0 · handoff 1.3.3</div>
           <div class="rules" aria-label="Ground rules">
             <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
             <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
@@ -238,25 +238,25 @@ const GROUPS = [
 ];
 
 const SKILLS = [
-  { g: "ours", name: "zoho-command-center", ver: "3.2.1",
-    what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment. Effort follows difficulty: easy tasks medium, complicated ones high to max.",
+  { g: "ours", name: "zoho-command-center", ver: "3.3.0",
+    what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment. Effort follows difficulty: easy tasks medium, complicated ones high to max. QA is quicker: a fresh check proves the work instead of redoing it; pass 1 always, a second pass only for its fixes, a third only for errors the client would see.",
     when: "Any Zoho task, any client project, or a new empty project folder.",
     not: "Inside a task tab, never ask it to act as Command Center.",
     start: "Claude: <code>take over</code> · Codex: <code>$zoho-command-center take over</code> · Antigravity: <code>/zoho-command-center take over</code>",
     sample: "take over" },
-  { g: "ours", name: "convert-to-wordpress", ver: "0.17.0",
+  { g: "ours", name: "convert-to-wordpress", ver: "0.18.0",
     what: "Rebuilds an existing site (HTML, Next.js, React, Astro, Vue) as a 1:1 WordPress site: same design, URLs, SEO and tracking, every page in ACF PRO, forms in Contact Form 7. Every lead form follows the company attribution standard (intent score, where the lead came from, what they did) and sends a branded auto-reply. Global values: the phone, a price or the hours are written once in Theme Settings and every page, post and SEO title shows them ({phone}). At go-live it checks what Nova needs (REST API, application passwords); you confirm the Nova connection yourself.",
     when: "A live site built outside WordPress has to move to WordPress.",
     not: "A Figma design (use figma-to-wordpress) or a single landing page (use landing-page).",
     start: "Describe the job, or <code>/convert-to-wordpress</code>",
     sample: "Convert https://example.com to WordPress 1:1. Keep every URL, the SEO titles and the GA4 tag. Forms in Contact Form 7 with our lead attribution.", guard: true },
-  { g: "ours", name: "figma-to-wordpress", ver: "0.9.0",
-    what: "Builds a Figma design 1:1 as a WordPress site (ACF PRO, CF7, Yoast) or a Next.js site, phase by phase with a progress page and QA until 0. Global values and the Nova check come from convert-to-wordpress.",
+  { g: "ours", name: "figma-to-wordpress", ver: "0.10.0",
+    what: "Builds a Figma design 1:1 as a WordPress site (ACF PRO, CF7, Yoast) or a Next.js site, phase by phase with a progress page and QA until 0 (1 to 3 passes). Global values and the Nova check come from convert-to-wordpress.",
     when: "You have a Figma file or link that has to become a website.",
     not: "A site that already exists (convert-to-wordpress).",
     start: "Paste the Figma link and say WordPress or Next.js",
     sample: "Build this Figma design in WordPress, every page editable in ACF: https://www.figma.com/design/<file>/<name>", guard: true },
-  { g: "ours", name: "landing-page", ver: "0.5.0",
+  { g: "ours", name: "landing-page", ver: "0.6.0",
     what: "Turns a designer's landing page (mostly vibe-coded Next.js, sometimes HTML or Figma) into a production page: a lead form that really sends with the company attribution standard (intent score) and a branded auto-reply, global values ({phone} written once, shown everywhere), tracking, noindex thank-you page, deploy to Vercel or cPanel.",
     when: "One landing page that needs a working form and a deploy.",
     not: "Multi-page sites (figma-to-wordpress or convert-to-wordpress).",
