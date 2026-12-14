@@ -204,13 +204,13 @@ footer{color:var(--muted);font-size:15px}
       <details class="dev" id="developers">
         <summary>All skills (for developers)</summary>
         <div class="devin">
-          <div class="meta">Updated 14 Dec 2026 · zoho 3.6.0 · convert-to-wordpress 0.21.0 · figma-to-wordpress 0.13.0 · landing-page 0.9.0 · handoff 1.3.3</div>
+          <div class="meta">Updated 14 Dec 2026 · zoho 3.7.0 · convert-to-wordpress 0.21.0 · figma-to-wordpress 0.13.0 · landing-page 0.9.0 · handoff 1.3.3</div>
           <div class="rules" aria-label="Ground rules">
             <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
             <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
             <div class="rule"><b>Plan, go, build</b><p>No change before you type <code>go</code> on the plan in the task tab. A Zoho comment is always shown to you as a draft first.</p></div>
             <div class="rule"><b>Every task is urgent</b><p>Speed, then quality, then fewer edits. A tab stays inside its task: a short plan, its own checks run while it builds. Connected work the team can do itself (no client, SEO team or CXM needed) is done inside the task too, so there are fewer edit rounds: the plan lists it under <b>Connected work</b> so your go covers it, small fixes found later are logged as <b>Connected fixes</b>, big ones get a new plan. Only the rest goes under findings. In the checks, a button or link smaller than 24 px to tap fails; under 44 px is only a note.</p></div>
-            <div class="rule"><b>One task, one tab</b><p>Claude chats run at a 400k window (<code>/autocompact 400000</code>); a big task's plan may ask you for 500k or 1M, and to set it back after. At 80% the tab saves and first shows the continue line to copy, then <b>Clear and continue here</b>: click it, then paste the line (or just type <code>continue</code>) in the same tab. It checks how full it is during long steps too (after each helper and about every 10 tool calls), so it saves before it runs out. No "(2)" tabs.</p></div>
+            <div class="rule"><b>One task, one tab</b><p>Claude chats run at a 400k window (<code>/autocompact 400000</code>); a big task's plan may ask you for 500k or 1M, and to set it back after. At 80% the tab saves and first shows the continue line to copy, then <b>Clear and continue here</b>: click it, then paste the line (or just type <code>continue</code>) in the same tab. It checks how full it is during long steps too (after each helper and about every 10 tool calls), so it saves before it runs out. A hook now warns at 60% and calls the stop at 80% by itself (Claude, Codex). Command Center does the same and resets in its own chat when you click <b>Clear and continue here</b>. No "(2)" tabs.</p></div>
             <div class="rule"><b>How each tool calls a skill</b><p>Claude: describe the job or type <code>/name</code>. Codex: <code>$name</code>. Antigravity: <code>/name</code>.</p></div>
           </div>
           <div class="chips" id="chips"></div>
@@ -239,7 +239,7 @@ const GROUPS = [
 ];
 
 const SKILLS = [
-  { g: "ours", name: "zoho-command-center", ver: "3.6.0",
+  { g: "ours", name: "zoho-command-center", ver: "3.7.0",
     what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment. Connected work the team can do itself is part of the plan, so the task needs fewer edit rounds. A plan or brief that runs too long gets a warning. Effort follows difficulty: easy tasks medium, big ones high, max only when you ask or at a hard point. QA is quicker: a fresh check proves the work instead of redoing it; pass 1 always, a second pass only for its fixes, a third only for errors the client would see.",
     when: "Any Zoho task, any client project, or a new empty project folder.",
     not: "Inside a task tab, never ask it to act as Command Center.",
