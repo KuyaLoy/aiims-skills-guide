@@ -204,7 +204,7 @@ footer{color:var(--muted);font-size:15px}
       <details class="dev" id="developers">
         <summary>All skills (for developers)</summary>
         <div class="devin">
-          <div class="meta">Updated 14 Dec 2026 · zoho 3.7.0 · convert-to-wordpress 0.21.0 · figma-to-wordpress 0.13.0 · landing-page 0.9.0 · handoff 1.3.3</div>
+          <div class="meta">Updated 15 Dec 2026 · zoho 3.7.1 · convert-to-wordpress 0.21.0 · figma-to-wordpress 0.13.0 · landing-page 0.9.0 · handoff 1.3.3</div>
           <div class="rules" aria-label="Ground rules">
             <div class="rule"><b>Start with Command Center</b><p>Type <code>take over</code> in a project chat. It sizes the task, writes the brief and opens one tab per task.</p></div>
             <div class="rule guard"><b>The 1:1 rule</b><p>On a Figma, designer-code or existing-site build, the design is the spec: impeccable, unslop-anything and hallmark never run there.</p></div>
@@ -239,7 +239,7 @@ const GROUPS = [
 ];
 
 const SKILLS = [
-  { g: "ours", name: "zoho-command-center", ver: "3.7.0",
+  { g: "ours", name: "zoho-command-center", ver: "3.7.1",
     what: "Runs a project like a PM: Command Center takes tasks in, asks once, writes the brief and opens one tab per task; the tab plans, builds, runs QA and drafts the Zoho comment. Connected work the team can do itself is part of the plan, so the task needs fewer edit rounds. A plan or brief that runs too long gets a warning. Effort follows difficulty: easy tasks medium, big ones high, max only when you ask or at a hard point. QA is quicker: a fresh check proves the work instead of redoing it; pass 1 always, a second pass only for its fixes, a third only for errors the client would see.",
     when: "Any Zoho task, any client project, or a new empty project folder.",
     not: "Inside a task tab, never ask it to act as Command Center.",
@@ -413,7 +413,7 @@ const TAKEOVER = { t: "Type take over", d: "This starts {{cc}} for the project. 
   you: "take over", ai: "Command Center ready for this project. 2 tasks are still open. Send me the next task." };
 const task = (you, ai) => ({ t: "Give it the task", d: "Click Copy, paste into the message box, add the {{zoho}} task link at the end and press Enter. No Zoho task? Then write the job in your own words instead of the link.", you, after: "then add the link", ai });
 const answer = (you) => ({ t: "Answer its questions", d: "Command Center asks everything it needs in one numbered list. Answer each number in plain words. It then writes a {{brief}} and shows an Open it button. Click it: a new {{task}} opens for this one task.", you, ai: "Brief written. One chat will do this task.", btn: "Open it" });
-const plan = (ai) => ({ t: "Read the plan", d: "In the new chat Claude studies the task and answers PLAN READY with a short {{plan}}. Read every line and ask about anything unclear. Nothing has changed yet. If the new chat first asks you to change its effort setting, do what it says, or ask Robin.", ai });
+const plan = (ai) => ({ t: "Read the plan", d: "In the new chat Claude studies the task and answers PLAN READY with a short {{plan}}. Read every line and ask about anything unclear. Nothing has changed yet. If the new chat first asks you to change its effort setting, click its Set button (or do what it says), or ask Robin.", ai });
 const go = (ai) => ({ t: "Type go", d: "Only when the plan looks right. Now Claude works: it saves a {{backup}} first, does the work, then has it checked ({{qa}}) until nothing is wrong.", you: "go", ai });
 const POST = { t: "Read the Zoho comment, then type OK post", d: "When the checks pass, Claude shows a {{draft}} of the Zoho comment. Read it. If it is right, type OK post. Claude posts it and moves the task to Review. No Zoho task? Claude gives you a reply to send to the person who asked, and posts nothing.",
   you: "OK post", ai: "Posted on Zoho and moved to Review. The chat title now starts with ✓ DONE." };
